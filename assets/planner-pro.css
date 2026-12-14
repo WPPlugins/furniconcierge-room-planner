@@ -1,0 +1,16 @@
+/* 2.3.4 : page « FurniConcierge Pro » et mentions des écrans du simulateur (administration seulement). */
+.furnic-pro-page { max-width: 980px; }
+.furnic-pro-lede { font-size: 14px; max-width: 70ch; }
+.furnic-pro-table { margin: 16px 0 24px; }
+.furnic-pro-table th[scope="row"] { font-weight: 400; }
+.furnic-pro-table td { width: 22%; text-align: center; font-size: 16px; }
+/* 2.3.5 : chaque capture garde sa largeur réelle (réduite seulement si la page est plus étroite) ; elles passent à la ligne au lieu
+   d'être tassées dans des colonnes égales. */
+.furnic-pro-shots { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin: 0 0 20px; }
+.furnic-pro-shots figure { flex: 0 1 auto; max-width: 100%; box-sizing: border-box; margin: 0; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 8px; }
+.furnic-pro-shots img { display: block; max-width: 100%; height: auto; } /* largeur : attribut width (taille d'affichage) */
+.furnic-pro-shots figcaption { margin-top: 6px; color: #50575e; }
+.furnic-pro-hint { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; margin: 12px 0; padding: 8px 12px;
+	background: #f6f7f7; border-left: 3px solid #2271b1; max-width: 70em; }
+.furnic-pro-hint p { margin: 0; }
+.furnic-pro-hint-close { flex: none; white-space: nowrap; }

@@ -1,0 +1,8 @@
+/* 2.3.13 : liens vers la documentation (en-tête « Guide », « ? » des réglages, « Que faire ? »). */
+.furnic-docs-link { white-space: nowrap; }
+.furnic-docs-link .dashicons { font-size: 14px; width: 14px; height: 14px; margin-inline-start: 2px; vertical-align: text-top; text-decoration: none; }
+.furnic-docs-guide { display: inline-block; margin-inline-start: 12px; font-size: 13px; font-weight: 400; }
+.furnic-docs-help { display: inline-block; margin-inline-start: 4px; text-decoration: none; vertical-align: middle; color: #646970; }
+.furnic-docs-help:hover, .furnic-docs-help:focus { color: #2271b1; }
+.furnic-docs-help .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.furnic-docs-step { margin: 8px 0 0; }

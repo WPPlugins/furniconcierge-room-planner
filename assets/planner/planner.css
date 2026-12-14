@@ -1,0 +1,1438 @@
+/* FurniConcierge Studio 2D — presentation only; product sheet geometry and permissions are retained. */
+/* 2.0.0-rc6 (J1) : fenêtre du simulateur, copiée de chat.css (même rendu avec le chat ; la 2D s'affiche aussi sans le chat). En tête : les règles
+   propres à ce fichier, plus bas, gardent la priorité. Copie vérifiée par e2e-v200rc6.php. */
+#furnic-planner[hidden] {
+	display:none!important
+}
+.furnic-planner-toggle {
+	width:100%;
+	padding:10px;
+	border-radius:8px;
+	background:#ede6dc;
+	color:#30271f;
+	border:1px solid #b8a999;
+	cursor:pointer
+}
+#furnic-planner {
+	padding:12px;
+	background:#fff;
+	border:1px solid #ddd;
+	border-radius:10px;
+	margin:8px 0;
+	max-height:65vh;
+	overflow:auto
+}
+#furnic-planner .furnic-plan-controls {
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:8px
+}
+#furnic-planner label {
+	display:block;
+	font-size:12px
+}
+#furnic-planner input,#furnic-planner select {
+	max-width:100%;
+	width:100%;
+	box-sizing:border-box;
+	padding:6px;
+	border:1px solid #bbb;
+	border-radius:5px
+}
+#furnic-planner button {
+	padding:7px;
+	border-radius:6px;
+	border:1px solid #a9a094;
+	cursor:pointer
+}
+#furnic-planner #mp-svg {
+	display:block;
+	width:100%;
+	max-height:320px;
+	background:#faf8f4;
+	touch-action:none
+}
+#furnic-planner .furnic-plan-piece {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:5px;
+	padding:7px 0;
+	border-bottom:1px solid #eee
+}
+#furnic-planner .furnic-plan-piece label {
+	width:70px
+}
+#furnic-planner .furnic-plan-help {
+	font-size:12px;
+	line-height:1.4
+}
+#furnic-plan-backdrop[hidden],#furnic-plan-backdrop #furnic-planner[hidden] {
+	display:none!important
+}
+#furnic-plan-backdrop {
+	position:fixed!important;
+	inset:0!important;
+	z-index:2147483646!important;
+	background:rgba(15,17,15,.78);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:16px;
+	box-sizing:border-box
+}
+#furnic-plan-dialog {
+	background:#fff;
+	color:#222;
+	width:min(1280px,100%);
+	height:min(920px,calc(100dvh - 32px));
+	display:flex;
+	flex-direction:column;
+	border-radius:16px;
+	overflow:hidden;
+	box-shadow:0 20px 70px #0006;
+	font-family:inherit
+}
+.furnic-plan-header {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:12px;
+	background:#20231f;
+	color:#fff;
+	padding:15px 20px;
+	flex-shrink:0
+}
+.furnic-plan-header button {
+	background:#fff;
+	color:#20231f;
+	border:0;
+	border-radius:7px;
+	padding:10px 14px;
+	cursor:pointer;
+	font-size:14px
+}
+.furnic-plan-workspace {
+	flex:1;
+	overflow:auto;
+	overscroll-behavior:contain;
+	padding:16px
+}
+#furnic-plan-backdrop #furnic-planner {
+	display:grid;
+	grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);
+	align-items:start;
+	gap:12px;
+	max-height:none!important;
+	overflow:visible!important;
+	border:0!important;
+	margin:0!important;
+	padding:0!important
+}
+#furnic-plan-backdrop .furnic-plan-controls {
+	grid-column:1/-1;
+	display:grid;
+	grid-template-columns:repeat(4,minmax(0,1fr));
+	gap:12px
+}
+#furnic-plan-backdrop #mp-svg {
+	grid-column:1;
+	grid-row:2 / span 4;
+	width:100%;
+	height:min(65dvh,680px);
+	max-height:none;
+	min-height:300px;
+	border:1px solid #ddd;
+	border-radius:12px
+}
+#furnic-plan-backdrop .furnic-plan-help,#furnic-plan-backdrop #mp-pieces,#furnic-plan-backdrop #mp-status {
+	grid-column:2;
+	margin:0
+}
+#furnic-plan-backdrop #mp-pieces {
+	max-height:38dvh;
+	overflow:auto
+}
+#furnic-plan-backdrop #mp-reset,#furnic-plan-backdrop #mp-copy {
+	grid-column:2
+}
+#furnic-plan-backdrop input,#furnic-plan-backdrop select {
+	font-size:16px;
+	min-height:42px
+}
+#furnic-plan-backdrop button {
+	min-height:42px
+}
+body.furnic-plan-open {
+	overflow:hidden!important
+}
+@media(max-width:760px) {
+	#furnic-plan-backdrop {
+		padding:0
+	}
+	#furnic-plan-dialog {
+		width:100%;
+		height:100dvh;
+		border-radius:0
+	}
+	.furnic-plan-header {
+		padding:12px
+	}
+	.furnic-plan-workspace {
+		padding:12px
+	}
+	#furnic-plan-backdrop #furnic-planner {
+		display:flex;
+		flex-direction:column;
+		gap:12px
+	}
+	#furnic-plan-backdrop .furnic-plan-controls {
+		width:100%;
+		grid-template-columns:repeat(2,minmax(0,1fr))
+	}
+	#furnic-plan-backdrop #mp-svg {
+		width:100%;
+		height:auto;
+		min-height:0;
+		max-height:none;
+		aspect-ratio:1/1
+	}
+	#furnic-plan-backdrop .furnic-plan-help,#furnic-plan-backdrop #mp-pieces,#furnic-plan-backdrop #mp-status,
+		#furnic-plan-backdrop #mp-reset,#furnic-plan-backdrop #mp-copy {
+		width:100%
+	}
+	#furnic-plan-backdrop #mp-pieces {
+		max-height:none
+	}
+}
+#furnic-plan-backdrop #mp-validate {
+	grid-column:2;
+	background:#20231f;
+	color:white;
+	font-weight:700
+}
+@media(max-width:760px) {
+	#furnic-plan-backdrop #mp-validate {
+		width:100%
+	}
+}
+#furnic-plan-backdrop #mp-visualisation {
+	background:#252b28;
+	color:#fff;
+	border:1px solid #252b28;
+	font-weight:700;
+	padding:12px 16px
+}
+#furnic-plan-backdrop .furnic-visualisation-note {
+	font-size:12px;
+	color:#555;
+	line-height:1.5;
+	margin:0 0 8px
+}
+#furnic-planner .furnic-plan-selected {
+	margin:0 0 12px;
+	padding:10px 12px;
+	background:#f3ede3;
+	border-radius:8px;
+	color:#30271f;
+	font-size:14px
+}
+/* fin de la copie 2.0.0-rc6 */
+#furnic-plan-backdrop {
+	--mp-ink:#123b45;
+	--mp-coral:#b3462e;
+	--mp-ivory:#f4ede4;
+	--mp-muted:#65716e;
+	background:rgba(28,39,35,.55);
+	backdrop-filter:blur(6px);
+	-webkit-backdrop-filter:blur(6px);
+	padding:14px;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop [hidden] {
+	display:none!important
+}
+#furnic-plan-backdrop * {
+	box-sizing:border-box
+}
+#furnic-plan-backdrop #furnic-plan-dialog {
+	width:min(1400px,100%);
+	height:calc(100dvh - 28px);
+	max-height:1050px;
+	border-radius:26px;
+	background:var(--mp-ivory);
+	color:var(--mp-ink);
+	font-family:inherit;
+	line-height:1.5
+}
+#furnic-plan-backdrop .furnic-plan-header {
+	display:flex;
+	gap:20px;
+	align-items:center;
+	padding:15px 22px;
+	background:rgba(255,253,248,.86);
+	color:var(--mp-ink);
+	border-bottom:1px solid #fff;
+	box-shadow:0 5px 18px #7d6b5510;
+	flex-shrink:0
+}
+#furnic-plan-backdrop .furnic-plan-header strong {
+	font-size:22px;
+	flex:1;
+	line-height:1.2
+}
+#furnic-plan-backdrop .mp-studio-brand {
+	display:block;
+	flex:0 0 155px;
+	border-inline-end:1px solid #d9d6ca;
+	padding-inline-end:20px;
+	font-weight:700;
+	font-size:17px
+}
+#furnic-plan-backdrop .mp-studio-brand img {
+	display:block;
+	width:135px;
+	height:40px;
+	object-fit:contain
+}
+#furnic-plan-backdrop .mp-studio-credit {
+	display:block;
+	margin-top:3px;
+	font-size:11px;
+	font-weight:400;
+	line-height:1.2;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .furnic-plan-header button {
+	min-height:44px;
+	padding:9px 15px;
+	border-radius:14px;
+	border:1px solid #ddd8cd;
+	background:#fff9;
+	color:var(--mp-ink);
+	font-size:13px;
+	box-shadow:none;
+	cursor:pointer;
+	text-transform:none
+}
+#furnic-plan-backdrop .mp-studio-help {
+	order:1
+}
+#furnic-plan-backdrop .mp-studio-close {
+	order:2
+}
+#furnic-plan-backdrop .furnic-plan-workspace {
+	padding:20px 25px 0;
+	overflow:auto;
+	overscroll-behavior:contain;
+	scroll-padding-block:16px 90px
+}
+#furnic-plan-backdrop #furnic-planner {
+	display:grid;
+	grid-template-columns:minmax(0,1fr) 340px;
+	align-items:start;
+	gap:14px 22px;
+	max-width:1340px;
+	width:100%;
+	max-height:none!important;
+	overflow:visible!important;
+	margin:0 auto!important;
+	padding:0!important;
+	border:0!important;
+	border-radius:0;
+	background:none;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop #furnic-planner>* {
+	min-width:0;
+	max-width:100%;
+	grid-column:1
+}
+#furnic-plan-backdrop #furnic-planner button {
+	font-family:inherit;
+	line-height:1.35;
+	letter-spacing:normal;
+	text-transform:none;
+	box-shadow:none;
+	cursor:pointer;
+	border:1px solid #d9d6cc;
+	background:#fff9;
+	color:var(--mp-ink);
+	min-height:44px;
+	padding:10px 13px;
+	border-radius:12px;
+	font-size:13px;
+	font-weight:600;
+	white-space:normal;
+	margin:0
+}
+#furnic-plan-backdrop button:disabled {
+	opacity:.45;
+	cursor:not-allowed!important
+}
+#furnic-plan-backdrop button:not(:disabled):hover {
+	background:#f0dfd0
+}
+#furnic-plan-backdrop :is(button,input,select,summary):focus-visible {
+	outline:3px solid #d46a50;
+	outline-offset:3px
+}
+#furnic-plan-backdrop #furnic-planner label {
+	display:block;
+	font-size:12px;
+	color:var(--mp-muted);
+	font-weight:500;
+	min-width:0
+}
+#furnic-plan-backdrop #furnic-planner :is(input,select) {
+	display:block;
+	font-family:inherit;
+	color:var(--mp-ink);
+	background:#fff9;
+	border:1px solid #cdd0c5;
+	border-radius:10px;
+	width:100%;
+	max-width:100%;
+	min-height:44px;
+	padding:9px 11px;
+	font-size:16px;
+	margin:5px 0 0;
+	box-shadow:none
+}
+#furnic-plan-backdrop #furnic-planner input:disabled {
+	color:#67736c;
+	background:#e7e7df;
+	opacity:1
+}
+#furnic-plan-backdrop .mp-studio-intro {
+	grid-column:1/-1!important;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:16px
+}
+#furnic-plan-backdrop .furnic-plan-selected {
+	margin:0!important;
+	padding:0!important;
+	background:none!important;
+	color:var(--mp-ink);
+	font-size:16px;
+	line-height:1.4
+}
+#furnic-plan-backdrop #mp-language-bar label {
+	display:flex;
+	align-items:center;
+	gap:9px;
+	font-size:11px
+}
+#furnic-plan-backdrop #mp-language {
+	margin:0!important;
+	width:auto!important;
+	font-size:12px!important;
+	min-height:36px!important;
+	padding:5px 8px!important
+}
+#furnic-plan-backdrop .mp-studio-alerts {
+	grid-column:1/-1!important
+}
+#furnic-plan-backdrop .mp-studio-alerts:has(> [hidden]:only-child) {
+	display:none
+}
+#furnic-plan-backdrop .mp-studio-room,#furnic-plan-backdrop .mp-studio-plan,#furnic-plan-backdrop .mp-studio-context,
+	#furnic-plan-backdrop .mp-studio-module-form,#furnic-plan-backdrop #mp-zones-panel {
+	background:rgba(255,253,248,.74);
+	border:1px solid #fff;
+	border-radius:22px;
+	box-shadow:inset 0 1px 0 #fffc,0 8px 24px #7c655009;
+	backdrop-filter:blur(18px);
+	-webkit-backdrop-filter:blur(18px)
+}
+#furnic-plan-backdrop .mp-studio-room {
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:20px;
+	padding:15px 20px;
+	grid-row:3
+}
+#furnic-plan-backdrop .mp-studio-room input {
+	font-size:21px!important;
+	min-height:49px!important
+}
+#furnic-plan-backdrop .mp-studio-plan {
+	grid-row:4;
+	padding:14px 16px 12px
+}
+#furnic-plan-backdrop .mp-studio-toolbar {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:10px;
+	margin-bottom:8px
+}
+#furnic-plan-backdrop .mp-history,#furnic-plan-backdrop .mp-studio-zoom {
+	display:flex;
+	gap:5px;
+	align-items:center;
+	flex-wrap:wrap
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-toolbar button {
+	padding:8px 10px;
+	font-size:12px;
+	min-height:40px;
+	border:0;
+	background:#f0e9dfaa
+}
+#furnic-plan-backdrop .mp-studio-viewport {
+	overflow:auto;
+	overscroll-behavior:contain;
+	width:100%;
+	max-height:68dvh;
+	min-height:220px;
+	border-radius:12px
+}
+#furnic-plan-backdrop #mp-stage {
+	position:relative;
+	display:block;
+	width:100%;
+	min-width:0
+}
+#furnic-plan-backdrop #mp-svg {
+	display:block;
+	direction:ltr;
+	touch-action:none;
+	width:100%;
+	height:min(52dvh,540px);
+	min-height:300px;
+	max-height:none!important;
+	background:none;
+	border:0;
+	border-radius:0
+}
+#furnic-plan-backdrop #mp-svg [data-symbol] {
+	pointer-events:none
+}
+#furnic-plan-backdrop #mp-svg :is([data-id],[data-zone-index]):focus {
+	outline:none;
+	stroke:var(--mp-coral);
+	stroke-width:5
+}
+#furnic-plan-backdrop .mp-studio-caption {
+	display:flex;
+	justify-content:space-between;
+	gap:10px;
+	font-size:10px;
+	color:var(--mp-muted);
+	line-height:1.6;
+	margin-top:7px
+}
+#furnic-plan-backdrop #mp-envelope {
+	font-size:10px;
+	text-align:end
+}
+#furnic-plan-backdrop .mp-studio-add {
+	grid-row:5;
+	display:grid;
+	grid-template-columns:1fr 1fr 1fr;
+	gap:10px
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-add button {
+	min-height:57px;
+	background:#fffc;
+	border:1px solid white;
+	border-radius:16px;
+	font-size:13px
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-add button:first-child {
+	background:#f6e2d8;
+	color:#b4543e
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-add button:last-child {
+	background:#eee8de;
+	border:1px dashed #c5bcad
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-context {
+	grid-column:2;
+	grid-row:3/6;
+	position:static;
+	padding:18px;
+	max-height:none;
+	overflow:visible
+}
+#furnic-plan-backdrop .mp-studio-empty {
+	text-align:center;
+	padding:22px 5px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .mp-studio-empty strong {
+	display:block;
+	color:var(--mp-ink);
+	font-size:19px
+}
+#furnic-plan-backdrop .mp-studio-empty p {
+	font-size:13px;
+	margin:10px 0
+}
+#furnic-plan-backdrop #mp-floating,#furnic-plan-backdrop #mp-zone-editor {
+	position:static;
+	inset:auto;
+	z-index:auto;
+	display:block;
+	width:100%;
+	max-height:none;
+	overflow:visible;
+	padding:0;
+	border:0;
+	border-radius:0;
+	background:none;
+	box-shadow:none;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop .mp-floating-header {
+	display:flex;
+	align-items:center;
+	gap:8px;
+	justify-content:space-between
+}
+#furnic-plan-backdrop #mp-floating-title,#furnic-plan-backdrop #mp-zone-editor-title {
+	font-size:21px;
+	line-height:1.3;
+	white-space:normal;
+	overflow-wrap:anywhere;
+	flex:1;
+	margin:0;
+	font-weight:700;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop #furnic-planner #mp-float-close,#furnic-plan-backdrop #furnic-planner #mp-zone-editor-close {
+	font-size:11px;
+	min-height:40px;
+	padding:7px;
+	border:0;
+	background:none;
+	flex-shrink:0
+}
+#furnic-plan-backdrop #mp-floating-size {
+	margin:10px 0 14px;
+	color:var(--mp-muted);
+	font-size:13px
+}
+#furnic-plan-backdrop .mp-floating-actions {
+	display:grid;
+	grid-template-columns:repeat(6,minmax(0,1fr));
+	gap:7px
+}
+#furnic-plan-backdrop #furnic-planner .mp-floating-actions button {
+	grid-column:span 2;
+	min-height:47px;
+	font-size:11px;
+	padding:8px 5px;
+	background:#eee9e1aa;
+	border:1px solid #e2dacc
+}
+#furnic-plan-backdrop #furnic-planner #mp-float-left,#furnic-plan-backdrop #furnic-planner #mp-float-right {
+	grid-column:span 3;
+	font-size:15px
+}
+#furnic-plan-backdrop #furnic-planner #mp-float-remove,#furnic-plan-backdrop #furnic-planner #mp-edit-remove {
+	color:#ae4935
+}
+#furnic-plan-backdrop #mp-float-fields {
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:10px;
+	padding:14px 0 8px;
+	margin-top:10px;
+	border-top:1px solid #e1dace
+}
+#furnic-plan-backdrop #mp-float-limits {
+	grid-column:1/-1;
+	color:var(--mp-muted);
+	font-size:11px;
+	line-height:1.6;
+	margin:0
+}
+#furnic-plan-backdrop #mp-floating details {
+	margin-top:10px;
+	padding-top:7px;
+	border-top:1px solid #e1dace
+}
+#furnic-plan-backdrop #mp-float-position label,#furnic-plan-backdrop #mp-edit-advanced label,
+	#furnic-plan-backdrop #mp-zone-position label {
+	display:inline-block;
+	width:46%;
+	margin-inline-end:3%;
+	vertical-align:top
+}
+#furnic-plan-backdrop summary {
+	list-style:none;
+	cursor:pointer;
+	font-size:13px;
+	font-weight:600;
+	padding:10px 0;
+	color:var(--mp-ink);
+	min-height:44px
+}
+#furnic-plan-backdrop summary::-webkit-details-marker {
+	display:none
+}
+#furnic-plan-backdrop summary::after {
+	content:'＋';
+	float:inline-end;
+	font-weight:400;
+	margin-inline-start:8px
+}
+#furnic-plan-backdrop details[open]>summary::after {
+	content:'−'
+}
+#furnic-plan-backdrop .mp-studio-list {
+	border-top:1px solid #e1dace;
+	margin-top:15px
+}
+#furnic-plan-backdrop #mp-pieces,#furnic-plan-backdrop .mp-studio-zone-list {
+	display:flex;
+	gap:7px;
+	flex-direction:column;
+	max-height:none;
+	overflow:visible;
+	width:100%
+}
+#furnic-plan-backdrop #furnic-planner #mp-pieces button,
+	#furnic-plan-backdrop #furnic-planner .mp-studio-zone-list button {
+	text-align:start;
+	width:100%;
+	min-height:44px;
+	font-size:12px;
+	font-weight:500;
+	background:#fffa;
+	padding:9px 11px;
+	flex:none
+}
+#furnic-plan-backdrop #furnic-planner #mp-pieces .mp-studio-active {
+	border-color:#d57b62;
+	background:#f9e9df
+}
+#furnic-plan-backdrop #mp-removed {
+	display:flex;
+	gap:6px;
+	flex-wrap:wrap;
+	margin-top:9px
+}
+#furnic-plan-backdrop #mp-removed strong {
+	font-size:12px;
+	flex-basis:100%
+}
+#furnic-plan-backdrop #furnic-planner #mp-removed button {
+	font-size:11px;
+	padding:8px
+}
+#furnic-plan-backdrop .mp-studio-module-form,#furnic-plan-backdrop #mp-zones-panel {
+	padding:5px 18px
+}
+#furnic-plan-backdrop .mp-studio-module-fields {
+	display:grid;
+	grid-template-columns:1fr auto;
+	align-items:end;
+	gap:12px;
+	padding-bottom:15px
+}
+#furnic-plan-backdrop #mp-zones-panel>summary {
+	background:none;
+	border:0;
+	padding:12px 0;
+	margin:0;
+	font-size:14px
+}
+#furnic-plan-backdrop #mp-zones-panel>p {
+	font-size:12px;
+	line-height:1.6;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .mp-zone-form {
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:12px;
+	margin:12px 0
+}
+#furnic-plan-backdrop #mp-zone-editor .mp-zone-form>label:first-child,#furnic-plan-backdrop #mp-wall-position {
+	grid-column:1/-1
+}
+#furnic-plan-backdrop #mp-wall-position label {
+	display:inline-block;
+	width:46%;
+	margin-inline-end:3%
+}
+#furnic-plan-backdrop #mp-zone-shortcuts {
+	display:flex;
+	gap:7px;
+	flex-wrap:wrap
+}
+#furnic-plan-backdrop #furnic-planner #mp-zone-shortcuts button {
+	font-size:11px;
+	padding:9px 10px
+}
+#furnic-plan-backdrop #mp-zones {
+	font-size:12px
+}
+#furnic-plan-backdrop #mp-zones button {
+	margin-inline-start:6px!important;
+	font-size:11px!important
+}
+#furnic-plan-backdrop #mp-zones p {
+	padding-block:8px;
+	border-top:1px solid #ded8ca;
+	overflow-wrap:anywhere
+}
+#furnic-plan-backdrop .mp-studio-notices {
+	grid-column:1/-1!important;
+	display:grid;
+	gap:7px
+}
+#furnic-plan-backdrop :is(#mp-status,#mp-zone-status,#mp-warning,#mp-usage,#mp-placement-status,#mp-example,#mp-too-many,#mp-proposal-summary,#mp-import-choice) {
+	white-space:pre-line;
+	padding:11px 14px;
+	background:#ede6db;
+	border:1px solid #dfd6c6;
+	border-radius:12px;
+	font-size:12px;
+	line-height:1.6;
+	margin:0;
+	overflow-wrap:anywhere
+}
+#furnic-plan-backdrop :is(#mp-warning,#mp-usage,#mp-float-draft) {
+	background:#fff0e5;
+	color:#934532;
+	border-color:#e6c7b2
+}
+#furnic-plan-backdrop :is(#mp-status,#mp-zone-status,#mp-warning,#mp-usage,#mp-save-status):empty {
+	display:none
+}
+#furnic-plan-backdrop #mp-save-status {
+	font-size:11px;
+	color:var(--mp-muted);
+	margin:0
+}
+#furnic-plan-backdrop #mp-float-draft {
+	font-size:12px;
+	border-radius:9px;
+	padding:9px;
+	line-height:1.5
+}
+#furnic-plan-backdrop .mp-studio-utilities {
+	display:grid;
+	grid-template-columns:repeat(3,minmax(0,1fr));
+	gap:8px
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-utilities button {
+	background:#fff8;
+	border:1px solid white;
+	font-size:12px;
+	padding:11px 7px;
+	min-height:52px
+}
+#furnic-plan-backdrop .mp-studio-extras {
+	font-size:12px;
+	border-top:1px solid #ddd5c7;
+	padding:0 5px
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-extras button {
+	margin:0 5px 8px 0;
+	font-size:12px
+}
+#furnic-plan-backdrop #mp-help {
+	font-size:12px;
+	border-top:1px solid #ddd5c7;
+	padding:0 5px
+}
+#furnic-plan-backdrop .mp-studio-source {
+	font-size:11px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .furnic-plan-help {
+	font-size:12px;
+	line-height:1.6;
+	margin:0 0 6px
+}
+#furnic-plan-backdrop .furnic-visualisation-note {
+	color:var(--mp-muted);
+	font-size:11px;
+	line-height:1.6;
+	margin:0;
+	text-align:center
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-bottom {
+	grid-column:1/-1;
+	position:sticky;
+	bottom:0;
+	z-index:5;
+	display:flex;
+	justify-content:center;
+	padding:9px 0 12px;
+	background:linear-gradient(0deg,#f4ede4 70%,#f4ede400);
+	margin-top:0
+}
+#furnic-plan-backdrop #furnic-planner #mp-validate {
+	background:var(--mp-coral);
+	color:white;
+	border:1px solid #fff;
+	box-shadow:0 5px 18px #b66c4133;
+	font-size:15px;
+	min-height:54px;
+	padding:13px 25px;
+	border-radius:16px;
+	max-width:580px;
+	width:100%
+}
+#furnic-plan-backdrop #furnic-planner #mp-validate:disabled {
+	background:#c4a395;
+	opacity:.8
+}
+#furnic-plan-backdrop #furnic-planner #mp-validate:not(:disabled):hover {
+	background:#9e3d28
+}
+#furnic-plan-backdrop #furnic-planner[dir=rtl] {
+	text-align:right
+}
+@media(min-width:901px) {
+	#furnic-plan-backdrop #furnic-planner .mp-studio-utilities {
+		grid-column:2;
+		grid-row:6
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-extras {
+		grid-column:2;
+		grid-row:7/9
+	}
+}
+@media(max-width:900px) {
+	#furnic-plan-backdrop {
+		padding:0
+	}
+	#furnic-plan-backdrop #furnic-plan-dialog {
+		height:100dvh;
+		max-height:none;
+		width:100%;
+		border-radius:0
+	}
+	#furnic-plan-backdrop .furnic-plan-workspace {
+		padding:13px 4% 0
+	}
+	#furnic-plan-backdrop #furnic-planner {
+		display:flex;
+		flex-direction:column;
+		gap:12px
+	}
+	#furnic-plan-backdrop #furnic-planner>* {
+		width:100%
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-context {
+		position:static;
+		max-height:none;
+		overflow:visible;
+		padding:15px
+	}
+	#furnic-plan-backdrop #mp-svg {
+		height:auto;
+		min-height:270px;
+		aspect-ratio:1.04/1
+	}
+	#furnic-plan-backdrop .mp-studio-viewport {
+		max-height:65dvh
+	}
+	#furnic-plan-backdrop .mp-studio-room {
+		padding:13px 15px;
+		gap:15px
+	}
+	#furnic-plan-backdrop .mp-studio-room input {
+		font-size:19px!important
+	}
+	#furnic-plan-backdrop .mp-studio-plan {
+		padding:11px 8px
+	}
+	#furnic-plan-backdrop .mp-studio-add {
+		gap:8px
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-add button {
+		font-size:11px;
+		min-height:55px;
+		padding:9px 6px
+	}
+	#furnic-plan-backdrop .furnic-plan-header {
+		padding:12px 4%;
+		gap:11px
+	}
+	#furnic-plan-backdrop .mp-studio-brand {
+		flex:0 0 93px;
+		padding-inline-end:10px
+	}
+	#furnic-plan-backdrop .mp-studio-brand img {
+		width:82px;
+		height:34px
+	}
+	#furnic-plan-backdrop .furnic-plan-header strong {
+		font-size:16px;
+		letter-spacing:-.3px
+	}
+	#furnic-plan-backdrop .furnic-plan-header button {
+		font-size:11px;
+		padding:7px;
+		min-height:40px
+	}
+	#furnic-plan-backdrop .mp-studio-help {
+		display:none
+	}
+	#furnic-plan-backdrop #mp-language-bar label {
+		font-size:10px
+	}
+	#furnic-plan-backdrop #mp-language {
+		max-width:90px!important
+	}
+	#furnic-plan-backdrop .furnic-plan-selected {
+		font-size:13px
+	}
+	#furnic-plan-backdrop .mp-studio-caption {
+		font-size:9px;
+		gap:8px
+	}
+	#furnic-plan-backdrop #mp-envelope {
+		font-size:9px;
+		max-width:55%
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-toolbar button {
+		padding:7px 8px;
+		font-size:11px;
+		min-height:39px
+	}
+	#furnic-plan-backdrop .mp-studio-toolbar {
+		gap:5px
+	}
+	#furnic-plan-backdrop .mp-history,#furnic-plan-backdrop .mp-studio-zoom {
+		gap:3px
+	}
+	#furnic-plan-backdrop #furnic-planner #mp-validate {
+		font-size:13px;
+		min-height:54px;
+		padding:12px 13px
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-bottom {
+		padding:8px 0 max(9px,env(safe-area-inset-bottom));
+		bottom:0
+	}
+	#furnic-plan-backdrop .mp-studio-utilities {
+		gap:7px
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-utilities button {
+		font-size:11px
+	}
+	#furnic-plan-backdrop .mp-studio-module-fields {
+		grid-template-columns:1fr
+	}
+	#furnic-plan-backdrop .mp-studio-intro {
+		gap:8px
+	}
+}
+@media(prefers-reduced-motion:reduce) {
+	#furnic-plan-backdrop * {
+		scroll-behavior:auto!important
+	}
+}
+/* Nested layout must not inherit the old two-column modal placement. */
+#furnic-plan-backdrop .mp-studio-notices>* {
+	grid-column:1/-1;
+	width:100%
+}
+#furnic-plan-backdrop #mp-zones-panel:not([open]),#furnic-plan-backdrop .mp-studio-module-form:not([open]) {
+	display:none
+}
+/* rc7: controls and selected item follow the approved 2D layout. */
+#furnic-plan-backdrop .mp-icon {
+	width:22px;
+	height:22px;
+	object-fit:contain;
+	flex:none;
+	display:inline-block;
+	vertical-align:middle
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-add button,
+	#furnic-plan-backdrop #furnic-planner .mp-studio-utilities button {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:8px
+}
+#furnic-plan-backdrop #furnic-planner .mp-floating-actions button {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:6px
+}
+#furnic-plan-backdrop .mp-studio-list summary {
+	display:flex;
+	align-items:center;
+	gap:12px
+}
+#furnic-plan-backdrop .mp-studio-list summary:after {
+	margin-inline-start:auto
+}
+#furnic-plan-backdrop .mp-studio-mini {
+	position:relative;
+	float:inline-start;
+	width:82px;
+	height:125px;
+	margin:0 16px 12px 0;
+	padding:8px;
+	background:#f5eee4;
+	border:1px solid #fff;
+	border-radius:15px
+}
+#furnic-plan-backdrop .mp-studio-mini svg {
+	width:100%;
+	height:100%;
+	overflow:visible;
+	pointer-events:none
+}
+#furnic-plan-backdrop .mp-studio-number {
+	position:absolute;
+	top:4px;
+	inset-inline-end:4px;
+	border-radius:20px;
+	background:#f6d8c9;
+	padding:2px 6px;
+	font-size:10px
+}
+#furnic-plan-backdrop .mp-floating-actions {
+	clear:both
+}
+#furnic-plan-backdrop .mp-studio-rotation {
+	font-size:11px;
+	color:#68756e;
+	margin:0 0 8px
+}
+#furnic-plan-backdrop #mp-float-fields {
+	padding:14px;
+	margin:13px 0;
+	background:#fff9;
+	border:1px solid #ddd5c9;
+	border-radius:14px
+}
+#furnic-plan-backdrop #mp-pieces,#furnic-plan-backdrop .mp-studio-zone-list {
+	max-height:260px;
+	overflow:auto
+}
+#furnic-plan-backdrop .mp-studio-notices {
+	grid-template-columns:minmax(0,1fr)
+}
+#furnic-plan-backdrop .mp-studio-notices>* {
+	grid-column:1!important;
+	width:100%!important
+}
+#furnic-plan-backdrop .mp-studio-bottom {
+	scroll-margin-bottom:90px
+}
+@media(min-width:901px) {
+	#furnic-plan-backdrop #furnic-planner .mp-studio-utilities {
+		grid-column:1;
+		grid-row:auto
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-extras {
+		grid-column:1;
+		grid-row:auto
+	}
+}
+@media(max-width:900px) {
+	#furnic-plan-backdrop .mp-studio-mini {
+		width:76px;
+		height:112px
+	}
+	#furnic-plan-backdrop .mp-icon {
+		width:20px;
+		height:20px
+	}
+	#furnic-plan-backdrop #furnic-planner .mp-studio-utilities button {
+		font-size:10px;
+		gap:4px;
+		padding:9px 4px
+	}
+}
+/* rc44 : plan agrandi sur ordinateur ; palette de coloris d'aperçu ; visualisation mise en avant. */
+@media(min-width:901px) {
+	#furnic-plan-backdrop #mp-svg {
+		height:min(800px,max(420px,calc(100dvh - 420px)))
+	}
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:8px;
+	padding:10px 4px 2px
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish[hidden] {
+	display:none
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-title {
+	font-size:13px;
+	font-weight:600;
+	color:var(--mp-ink);
+	margin-inline-end:4px
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-swatch {
+	width:30px;
+	height:30px;
+	min-width:30px;
+	min-height:30px;
+	padding:0;
+	border-radius:50%;
+	border:2px solid #fff;
+	background:var(--mp-swatch);
+	box-shadow:0 0 0 1px rgba(18,59,69,.25);
+	cursor:pointer
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-swatch[aria-pressed="true"] {
+	box-shadow:0 0 0 2px var(--mp-coral)
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-swatch:focus-visible {
+	outline:2px solid var(--mp-ink);
+	outline-offset:2px
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-swatch:disabled {
+	opacity:.5;
+	cursor:default
+}
+#furnic-plan-backdrop #furnic-planner .mp-finish-note {
+	flex-basis:100%;
+	font-size:12px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-utilities #mp-visualisation {
+	border-color:var(--mp-coral);
+	color:var(--mp-coral);
+	font-weight:600
+}
+#furnic-plan-backdrop #furnic-planner .mp-studio-utilities #mp-visualisation {
+	grid-column:1/-1
+}
+/* rc95 : repères déplaçables */
+#furnic-plan-backdrop .mp-guide-tools {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px 14px;
+	align-items:center;
+	font-size:12px;
+	margin:6px 0 2px
+}
+#furnic-plan-backdrop .mp-guide-tools label {
+	display:inline-flex;
+	gap:6px;
+	align-items:center;
+	margin:0
+}
+#furnic-plan-backdrop #furnic-planner .mp-guide-tools input[type=checkbox] {
+	display:inline-block;
+	width:18px;
+	height:18px;
+	min-height:0;
+	padding:0;
+	margin:0;
+	flex:none;
+	accent-color:#2874b5
+}
+#furnic-plan-backdrop #mp-guide-help {
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop [data-guide]:focus {
+	outline:none;
+	stroke:rgba(40,116,181,.28)
+}
+#furnic-plan-backdrop [data-guide-remove]:focus {
+	outline:none;
+	stroke-width:3
+}
+/* 1.9.0 : modèles prêts à poser (vignettes au-dessus du plan) et cotes jusqu'aux murs */
+#furnic-plan-backdrop .mp-presets {
+	margin:0 0 10px
+}
+#furnic-plan-backdrop .mp-presets-title {
+	margin:0;
+	font-size:13px;
+	font-weight:700;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop .mp-presets-help {
+	margin:2px 0 6px;
+	font-size:11px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop #mp-presets-list {
+	display:flex;
+	gap:8px;
+	overflow-x:auto;
+	padding:2px 2px 6px;
+	scroll-snap-type:x proximity
+}
+#furnic-plan-backdrop #furnic-planner .mp-preset {
+	flex:0 0 auto;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	gap:3px;
+	width:118px;
+	min-height:0;
+	padding:7px 6px;
+	border:1px solid #d8cdbb;
+	border-radius:10px;
+	background:#fffdf8;
+	color:var(--mp-ink);
+	font-size:11px;
+	line-height:1.25;
+	text-align:center;
+	cursor:grab;
+	scroll-snap-align:start
+}
+#furnic-plan-backdrop #furnic-planner .mp-preset:hover,#furnic-plan-backdrop #furnic-planner .mp-preset:focus-visible {
+	border-color:#df6b50;
+	box-shadow:0 0 0 2px rgba(223,107,80,.25)
+}
+#furnic-plan-backdrop #furnic-planner .mp-preset:disabled {
+	opacity:.5;
+	cursor:not-allowed
+}
+#furnic-plan-backdrop .mp-preset strong {
+	font-size:11px
+}
+#furnic-plan-backdrop .mp-preset span {
+	font-size:10px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .mp-preset svg {
+	display:block;
+	width:96px;
+	height:72px
+}
+#furnic-plan-backdrop #mp-svg.mp-preset-over {
+	outline:3px dashed #df6b50;
+	outline-offset:-3px
+}
+/* 1.10.0-rc1 : formes sur mesure — mesures saisies par le client */
+#furnic-plan-backdrop .mp-shape {
+	margin:6px 0 0;
+	padding:8px 10px;
+	border:1px solid #d8cdbb;
+	border-radius:10px;
+	background:#fffdf8
+}
+#furnic-plan-backdrop .mp-shape-title {
+	margin:0 0 6px;
+	font-size:12px;
+	font-weight:700;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop .mp-shape-dims {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px 14px
+}
+#furnic-plan-backdrop #furnic-planner .mp-shape-dims label {
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+	font-size:11px;
+	color:var(--mp-ink)
+}
+#furnic-plan-backdrop #furnic-planner .mp-shape-dims input {
+	width:7em
+}
+#furnic-plan-backdrop .mp-shape-dims small {
+	font-size:10px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop .mp-shape-actions {
+	display:flex;
+	flex-wrap:wrap;
+	gap:6px;
+	margin:8px 0 0
+}
+#furnic-plan-backdrop .mp-shape-error {
+	margin:6px 0 0;
+	font-size:11px;
+	color:#b3261e
+}
+#furnic-plan-backdrop .mp-shape-note {
+	margin:6px 0 0;
+	font-size:10px;
+	color:var(--mp-muted)
+}
+#furnic-plan-backdrop #mp-area {
+	white-space:nowrap
+}
+/* 1.9.0-rc5 : confirmation dans la page (remplace window.confirm) */
+#furnic-planner .mp-confirm {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:8px;
+	margin-block:8px;
+	padding-block:10px;
+	padding-inline:12px;
+	border:1px solid #d35b2f;
+	border-radius:10px;
+	background:#fff7f2
+}
+#furnic-planner .mp-confirm p {
+	flex:1 1 16em;
+	margin:0
+}
+#furnic-planner .mp-confirm button {
+	min-height:40px;
+	padding-inline:14px;
+	border-radius:8px;
+	border:1px solid #6f6254;
+	background:#fff;
+	cursor:pointer
+}
+#furnic-planner .mp-confirm .mp-confirm-ok {
+	background:#d35b2f;
+	border-color:#d35b2f;
+	color:#fff
+}
+/* 2.2.0 (G4) : emplacement d'une extension (créé seulement à sa demande) — carte comme les autres blocs, champs de formulaire
+   remis à leur taille naturelle (certains thèmes imposent une largeur de 100 % à tous les champs) */
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension {
+	grid-column:1/-1;
+	padding:14px 16px;
+	background:rgba(255,253,248,.74);
+	border:1px solid #fff;
+	border-radius:22px;
+	font-size:13px;
+	line-height:1.5
+}
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension fieldset {
+	border:0;
+	margin:0 0 10px;
+	padding:0;
+	min-width:0
+}
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension legend {
+	font-size:13px;
+	font-weight:700;
+	margin:0 0 4px;
+	padding:0
+}
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension label {
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	margin:0 14px 6px 0;
+	font-size:13px
+}
+#furnic-plan-backdrop #furnic-planner[dir=rtl] .furnic-plan-extension label {
+	margin:0 0 6px 14px
+}
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension :is(input[type=radio],input[type=checkbox]) {
+	width:auto;
+	height:auto;
+	min-width:0;
+	margin:0;
+	flex:none
+}
+#furnic-plan-backdrop #furnic-planner .furnic-plan-extension p {
+	margin:0 0 8px
+}

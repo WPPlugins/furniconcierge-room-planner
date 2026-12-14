@@ -1,0 +1,656 @@
+/* rc102 : écran « Pièces du simulateur ». Propriétés logiques : la mise en page suit le sens d'écriture (arabe de droite à gauche). */
+.furnic-pieces .furnic-pieces-limit {
+	border-inline-start:4px solid #dba617;
+	padding-inline-start:10px;
+	max-width:60em
+}
+.furnic-pieces .furnic-pieces-filter {
+	margin-block:12px
+}
+.furnic-pieces .furnic-pieces-status {
+	display:inline-block;
+	padding-block:1px;
+	padding-inline:8px;
+	border-radius:10px;
+	background:#f0f0f1
+}
+.furnic-pieces .furnic-pieces-status.is-ready {
+	background:#d1f0d9;
+	color:#0a5a22
+}
+.furnic-pieces .furnic-pieces-status.is-incomplete {
+	background:#fde7d7;
+	color:#8a3b00
+}
+.furnic-pieces .furnic-pieces-status.is-template {
+	background:#e5ecf6;
+	color:#1d3f73
+}
+.furnic-pieces .furnic-pieces-mini {
+	margin-block:16px;
+	margin-inline:0;
+	overflow-x:auto
+}
+.furnic-pieces .furnic-pieces-mini svg {
+	display:block;
+	max-width:100%;
+	height:auto;
+	margin-block-end:6px
+}
+.furnic-pieces .furnic-pieces-mini polygon {
+	fill:#e8f2fb;
+	stroke:#2271b1;
+	stroke-width:1.5
+}
+.furnic-pieces .furnic-pieces-mini polygon.is-error {
+	fill:#fcf0f1;
+	stroke:#d63638;
+	stroke-dasharray:4 3
+}
+.furnic-pieces .furnic-pieces-pages {
+	text-align:end
+}
+/* 1.9.0-rc2 : modèles prêts à poser (réglage par produit) */
+.furnic-pieces .furnic-presets-form fieldset {
+	margin-block:12px;
+	padding:8px 12px;
+	border:1px solid #dcdcde;
+	max-width:70em
+}
+.furnic-pieces .furnic-presets-form legend {
+	font-weight:600;
+	padding-inline:4px
+}
+.furnic-pieces .furnic-presets-kinds li {
+	display:flex;
+	align-items:center;
+	gap:12px;
+	flex-wrap:wrap
+}
+.furnic-pieces .furnic-presets-view {
+	color:#50575e;
+	display:inline-flex;
+	align-items:center;
+	gap:8px
+}
+.furnic-pieces .furnic-presets-view polygon {
+	fill:#ded2c0;
+	stroke:#6f6254;
+	stroke-width:1
+}
+.furnic-pieces .furnic-presets-model {
+	border-block-start:1px solid #dcdcde;
+	padding-block:8px
+}
+.furnic-pieces .furnic-presets-pieces {
+	max-width:40em
+}
+.furnic-pieces .furnic-presets-price {
+	max-width:70em
+}
+/* 1.9.0-rc3 : éditeur glisser-déposer */
+.furnic-pieces .furnic-editor {
+	max-width:80em;
+	border:1px solid #dcdcde;
+	background:#fff;
+	padding:8px
+}
+.furnic-pieces .furnic-editor-bar {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px;
+	align-items:center;
+	margin-block-end:8px
+}
+.furnic-pieces .furnic-editor-wrap {
+	display:flex;
+	gap:12px;
+	align-items:flex-start;
+	flex-wrap:wrap
+}
+.furnic-pieces .furnic-editor-palette {
+	flex:0 0 17em;
+	max-height:34em;
+	overflow:auto
+}
+.furnic-pieces .furnic-editor-palette h4 {
+	margin-block:8px 4px
+}
+.furnic-pieces .furnic-editor-size input {
+	width:4.5em
+}
+.furnic-pieces .furnic-editor-stage {
+	flex:1 1 30em;
+	min-height:24em;
+	background:#f7f3ea;
+	border:1px solid #dcdcde;
+	border-radius:6px;
+	overflow:hidden
+}
+.furnic-pieces .furnic-editor-svg {
+	display:block;
+	width:100%;
+	height:34em;
+	touch-action:none
+}
+.furnic-pieces .furnic-editor-piece polygon {
+	fill:url(#furnic-upholstery);
+	stroke:#887767;
+	stroke-width:1.5;
+	cursor:move
+}
+.furnic-pieces .furnic-editor-piece.is-selected polygon {
+	stroke:#2271b1;
+	stroke-width:4
+}
+.furnic-pieces .furnic-editor-piece:focus {
+	outline:none
+}
+.furnic-pieces .furnic-editor-piece:focus-visible polygon {
+	stroke:#2271b1;
+	stroke-width:4;
+	stroke-dasharray:8 4
+}
+.furnic-pieces .furnic-editor-status.is-ok {
+	color:#0a5a22
+}
+.furnic-pieces .furnic-editor-status.is-error {
+	color:#b32d2e
+}
+/* 1.9.0-rc7 : pièces dessinées (vignettes), cotes, raccords, panneau de la pièce sélectionnée */
+.furnic-pieces .furnic-editor-spacer {
+	flex:1 1 auto
+}
+.furnic-pieces .furnic-editor-dims-toggle {
+	display:inline-flex;
+	gap:4px;
+	align-items:center
+}
+.furnic-pieces .furnic-editor-palette {
+	background:#f6f7f7;
+	border:1px solid #dcdcde;
+	border-radius:6px;
+	padding:8px
+}
+.furnic-pieces .furnic-editor-palette ul {
+	margin:0;
+	padding:0;
+	list-style:none
+}
+.furnic-pieces .furnic-editor-size {
+	display:flex;
+	flex-wrap:wrap;
+	gap:3px;
+	align-items:center
+}
+.furnic-pieces .furnic-editor-palette .furnic-editor-size input {
+	width:4.2em
+}
+.furnic-pieces .furnic-editor-hint {
+	margin:0 0 6px;
+	color:#646970;
+	font-size:12px
+}
+.furnic-pieces .furnic-editor-item {
+	display:grid;
+	grid-template-columns:64px minmax(0,1fr);
+	gap:4px 8px;
+	align-items:center;
+	padding:6px;
+	margin-block-end:6px;
+	background:#fff;
+	border:1px solid #dcdcde;
+	border-radius:6px;
+	cursor:grab
+}
+.furnic-pieces .furnic-editor-item:hover,.furnic-pieces .furnic-editor-item:focus-within {
+	border-color:#2271b1
+}
+.furnic-pieces .furnic-editor-item>.button-link {
+	grid-column:2;
+	justify-self:start
+}
+.furnic-pieces .furnic-editor-art {
+	grid-row:span 2;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	min-height:48px
+}
+.furnic-pieces .furnic-editor-text {
+	display:flex;
+	flex-direction:column;
+	gap:2px;
+	min-width:0
+}
+.furnic-pieces .furnic-editor-label {
+	font-weight:600
+}
+.furnic-pieces .furnic-editor-text small {
+	color:#646970
+}
+.furnic-pieces .furnic-editor-joint {
+	fill:#3b8f6a;
+	stroke:#fff;
+	stroke-width:1.5
+}
+.furnic-pieces .furnic-editor-cotes line {
+	stroke:#8a7a62;
+	stroke-width:1.2
+}
+.furnic-pieces .furnic-editor-cotes text {
+	font-size:15px;
+	fill:#5f5444
+}
+.furnic-pieces .furnic-editor-panel {
+	display:flex;
+	flex-wrap:wrap;
+	gap:6px 16px;
+	align-items:center;
+	background:#fff;
+	border-block-start:1px solid #dcdcde;
+	padding:8px 10px
+}
+.furnic-pieces .furnic-editor-panel[hidden] {
+	display:none
+}
+.furnic-pieces .furnic-editor-panel-title {
+	margin:0
+}
+.furnic-pieces .furnic-editor-panel>.furnic-editor-hint {
+	flex-basis:100%;
+	margin:0
+}
+.furnic-pieces .furnic-editor-dim {
+	display:flex;
+	flex-direction:column;
+	gap:1px
+}
+.furnic-pieces .furnic-editor-dim label {
+	display:flex;
+	gap:6px;
+	align-items:center
+}
+.furnic-pieces .furnic-editor-dim input {
+	width:5.5em
+}
+.furnic-pieces .furnic-editor-dim small {
+	color:#8c8f94
+}
+.furnic-pieces .furnic-editor-panel-error {
+	flex-basis:100%;
+	color:#b32d2e;
+	margin:0;
+	font-size:12px
+}
+.furnic-pieces .furnic-editor-panel-error:empty {
+	display:none
+}
+.furnic-pieces .furnic-editor-panel-actions {
+	display:flex;
+	gap:6px;
+	margin-inline-start:auto
+}
+.furnic-pieces .furnic-editor-remove {
+	color:#b32d2e;
+	border-color:#b32d2e
+}
+/* 1.9.0-rc9 : écrans « Pièces du simulateur » et « Pièces standards » au design de l'écran Paramètres (classes .furnic-sh) */
+.furnic-pieces .furnic-sh-defs {
+	position:absolute;
+	width:0;
+	height:0;
+	overflow:hidden
+}
+.furnic-pieces .furnic-pieces-sections {
+	display:grid;
+	gap:20px;
+	min-width:0
+}
+.furnic-pieces .furnic-pieces-card {
+	margin-block-end:20px
+}
+.furnic-pieces .furnic-pieces-toolbar {
+	display:flex;
+	flex-wrap:wrap;
+	gap:10px;
+	align-items:center;
+	justify-content:space-between;
+	margin-block:0 12px
+}
+.furnic-pieces .furnic-pieces-toolbar form {
+	margin:0
+}
+.furnic-pieces .furnic-pieces-row {
+	display:grid;
+	grid-template-columns:200px minmax(0,1fr);
+	gap:16px;
+	padding-block:14px;
+	border-block-end:1px solid var(--sh-line);
+	align-items:start
+}
+.furnic-pieces .furnic-pieces-row:last-child {
+	border-block-end:0
+}
+.furnic-pieces .furnic-pieces-row[hidden] {
+	display:none
+}
+.furnic-pieces .furnic-pieces-label {
+	font-weight:600;
+	padding-block-start:9px;
+	font-size:13px
+}
+.furnic-pieces .furnic-pieces-help {
+	color:var(--sh-muted);
+	font-size:12px;
+	margin:6px 0 0
+}
+.furnic-pieces .furnic-pieces-inline {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px 10px;
+	align-items:center;
+	margin:0
+}
+.furnic-pieces .furnic-pieces-row input[type=number],.furnic-pieces .furnic-pieces-inline input[type=number] {
+	width:6.5em;
+	min-height:36px;
+	border:1px solid var(--sh-line);
+	border-radius:7px;
+	padding-inline:8px
+}
+.furnic-pieces .furnic-pieces-row input[type=text] {
+	min-height:36px;
+	border:1px solid var(--sh-line);
+	border-radius:7px;
+	padding-inline:10px
+}
+.furnic-pieces .furnic-pieces-types {
+	display:grid;
+	grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
+	gap:10px;
+	max-width:760px
+}
+.furnic-pieces .furnic-pieces-type {
+	position:relative;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	gap:6px;
+	padding:10px 8px;
+	border:1px solid var(--sh-line);
+	border-radius:9px;
+	background:#fff;
+	cursor:pointer;
+	text-align:center;
+	font-size:12px;
+	line-height:1.35
+}
+.furnic-pieces .furnic-pieces-type input {
+	position:absolute;
+	opacity:0;
+	pointer-events:none
+}
+.furnic-pieces .furnic-pieces-type:hover {
+	border-color:var(--sh-blue)
+}
+.furnic-pieces .furnic-pieces-type:has(input:checked) {
+	border:2px solid var(--sh-blue);
+	background:#edf3ff;
+	color:var(--sh-blue);
+	padding:9px 7px
+}
+.furnic-pieces .furnic-pieces-type:has(input:focus-visible) {
+	outline:2px solid var(--sh-blue);
+	outline-offset:2px
+}
+.furnic-pieces .furnic-pieces-seg {
+	display:inline-flex;
+	border:1px solid var(--sh-line);
+	border-radius:7px;
+	overflow:hidden
+}
+.furnic-pieces .furnic-pieces-seg label {
+	position:relative;
+	cursor:pointer
+}
+.furnic-pieces .furnic-pieces-seg input {
+	position:absolute;
+	opacity:0
+}
+.furnic-pieces .furnic-pieces-seg span {
+	display:block;
+	padding:8px 16px;
+	font-size:13px;
+	background:#fff
+}
+.furnic-pieces .furnic-pieces-seg input:checked+span {
+	background:var(--sh-blue);
+	color:#fff
+}
+.furnic-pieces .furnic-pieces-seg input:focus-visible+span {
+	outline:2px solid var(--sh-blue);
+	outline-offset:-2px
+}
+.furnic-pieces .furnic-pieces-adv {
+	border:1px solid var(--sh-line);
+	border-radius:9px;
+	padding:6px 14px;
+	margin-block:16px;
+	background:var(--sh-soft)
+}
+.furnic-pieces .furnic-pieces-adv>summary {
+	font-weight:600
+}
+.furnic-pieces .furnic-pieces-actions {
+	margin-block:18px 0
+}
+.furnic-pieces .furnic-pieces-subtitle {
+	font-size:15px;
+	margin:22px 0 10px
+}
+.furnic-pieces .furnic-pieces-subtitle:first-child {
+	margin-block-start:0
+}
+.furnic-pieces .furnic-pieces-muted {
+	color:var(--sh-muted)
+}
+.furnic-pieces .furnic-pieces-badge {
+	display:inline-block;
+	border-radius:20px;
+	padding:1px 9px;
+	font-size:11px;
+	background:#edf3ff;
+	color:var(--sh-blue);
+	vertical-align:middle
+}
+.furnic-pieces .furnic-pieces-danger {
+	color:#b32d2e;
+	border-color:#b32d2e
+}
+.furnic-pieces .furnic-pieces-danger-text {
+	color:#b32d2e
+}
+.furnic-pieces table.furnic-pieces-table {
+	width:100%;
+	border-collapse:collapse;
+	font-size:13px
+}
+.furnic-pieces table.furnic-pieces-table th {
+	text-align:start;
+	color:var(--sh-muted);
+	font-weight:600;
+	padding:8px;
+	border-block-end:1px solid var(--sh-line)
+}
+.furnic-pieces table.furnic-pieces-table td {
+	padding:8px;
+	border-block-end:1px solid var(--sh-line);
+	vertical-align:middle
+}
+.furnic-pieces table.furnic-pieces-table tr.is-current td {
+	background:#edf3ff
+}
+.furnic-pieces .furnic-pieces-art {
+	width:64px;
+	text-align:center
+}
+.furnic-pieces .furnic-pieces-thumb {
+	display:inline-block;
+	vertical-align:middle
+}
+.furnic-pieces .furnic-pieces-row-actions {
+	white-space:nowrap;
+	text-align:end
+}
+.furnic-pieces .furnic-pieces-row-actions form {
+	display:inline;
+	margin:0
+}
+.furnic-pieces .furnic-piece-remove .button-link {
+	color:#b32d2e
+}
+.furnic-pieces .furnic-presets-cards {
+	display:grid;
+	grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+	gap:12px
+}
+.furnic-pieces .furnic-presets-cards .furnic-presets-model {
+	border:1px solid var(--sh-line);
+	border-radius:10px;
+	padding:12px;
+	background:#fff
+}
+.furnic-pieces .furnic-presets-cards .furnic-presets-new {
+	border-style:dashed;
+	display:flex;
+	flex-direction:column;
+	justify-content:center
+}
+.furnic-pieces .furnic-presets-plan {
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	min-height:110px;
+	background:#f7f3ea;
+	border-radius:7px;
+	padding:8px;
+	font-size:12px;
+	text-align:center
+}
+.furnic-pieces .furnic-presets-name {
+	width:100%;
+	font-weight:600
+}
+.furnic-pieces .furnic-presets-model details {
+	margin-block-start:6px
+}
+.furnic-pieces .furnic-presets-kinds {
+	margin:0;
+	padding:0;
+	list-style:none
+}
+.furnic-pieces .furnic-presets-kinds li {
+	padding-block:8px;
+	border-block-end:1px solid var(--sh-line)
+}
+@media(max-width:782px) {
+	.furnic-pieces .furnic-pieces-row {
+		grid-template-columns:1fr;
+		gap:6px
+	}
+	.furnic-pieces .furnic-pieces-label {
+		padding-block-start:0
+	}
+}
+/* 1.10.0-rc1 : formes sur mesure */
+.furnic-shapes {
+	display:grid;
+	gap:12px;
+	margin:8px 0
+}
+.furnic-shape {
+	border:1px solid #dcdcde;
+	border-radius:6px;
+	padding:6px 10px 10px;
+	background:#fff
+}
+.furnic-shape legend {
+	padding:0 4px
+}
+.furnic-shape-dims td,.furnic-shape-dims th {
+	vertical-align:middle
+}
+/* 1.10.0-rc2 (recette site) : sur écran étroit, libellés des mesures lisibles. settings-admin.css coupe les cellules
+   (.furnic-sh-content .widefat td : overflow-wrap:anywhere) ; règle plus précise, indépendante de l'ordre de chargement.
+   Le tableau défile dans son cadre plutôt que d'écraser la 1re colonne. */
+.furnic-shape {
+	min-width:0;
+	overflow-x:auto
+}
+.furnic-shape .furnic-shape-dims th:first-child,.furnic-shape .furnic-shape-dims td:first-child {
+	min-width:9em;
+	overflow-wrap:normal
+}
+/* 1.10.1-rc1 : cases à cocher à leur taille dans les tableaux de l'écran (settings-admin.css donne 80 px aux champs des tableaux).
+   1.11.0-rc2 (recette site) : taille explicite de WordPress — ses cases sont dessinées sans apparence native, « auto » les réduisait à 2 px. */
+.furnic-pieces .widefat input[type=checkbox],.furnic-pieces .widefat input[type=radio] {
+	width:1rem;
+	min-width:1rem;
+	height:1rem
+}
+@media screen and (max-width:782px) {
+	.furnic-pieces .widefat input[type=checkbox],.furnic-pieces .widefat input[type=radio] {
+		width:1.5625rem;
+		min-width:1.5625rem;
+		height:1.5625rem
+	}
+}
+.furnic-pieces .widefat .check-column {
+	width:2.2em
+}
+/* 1.10.1-rc1 : mesure manquante ou hors limites dans « Ajouter / Modifier une pièce » */
+.furnic-pieces input.furnic-field-error {
+	border-color:#d63638;
+	box-shadow:0 0 0 1px #d63638
+}
+.furnic-pieces .furnic-field-msg {
+	color:#d63638;
+	margin:6px 0 0;
+	font-size:13px
+}
+/* 1.11.0-rc2 : modèles automatiques en cartes, même zone d'aperçu que « Vos modèles » ; modèle non réalisable : zone grise et raison */
+.furnic-pieces .furnic-presets-kinds.furnic-presets-cards li {
+	display:flex;
+	flex-direction:column;
+	align-items:stretch;
+	gap:8px;
+	padding:12px;
+	border:1px solid var(--sh-line);
+	border-radius:10px;
+	background:#fff
+}
+.furnic-pieces .furnic-presets-kinds.furnic-presets-cards li label {
+	display:flex;
+	align-items:center;
+	gap:6px
+}
+.furnic-pieces .furnic-presets-plan.is-off {
+	background:#f0f0f1;
+	color:#50575e
+}
+/* 1.11.0-rc2 : recherche de produit par nom (à côté du champ numéro) */
+.furnic-pieces .furnic-product-find {
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	flex-wrap:wrap
+}
+.furnic-pieces .furnic-product-find .select2-container {
+	min-width:16em;
+	max-width:100%
+}
+.furnic-pieces .furnic-product-find[hidden] {
+	display:none
+}

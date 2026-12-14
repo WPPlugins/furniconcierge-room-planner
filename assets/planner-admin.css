@@ -1,0 +1,435 @@
+/* 2.0.0-rc5 (D10): administration screens of the 2D room planner (copy of settings-admin.css, owned by the 2D). */
+.furnic-sh {
+	--sh-blue:#2459cc;
+	--sh-text:#1c293b;
+	--sh-muted:#53637a;
+	--sh-line:#d9e1eb;
+	--sh-soft:#f7f9fc;
+	max-width:1520px;
+	padding:16px 18px 32px 0;
+	color:var(--sh-text);
+	font-size:14px;
+	line-height:1.55
+}
+.furnic-sh * {
+	box-sizing:border-box
+}
+.furnic-sh [hidden] {
+	display:none!important
+}
+.furnic-sh-header {
+	display:flex;
+	align-items:flex-start;
+	justify-content:space-between;
+	gap:20px;
+	margin-bottom:26px
+}
+.furnic-sh-header h1 {
+	font-size:28px;
+	font-weight:650;
+	line-height:1.3;
+	letter-spacing:-.6px;
+	margin:0;
+	padding:0;
+	color:var(--sh-text)
+}
+.furnic-sh .furnic-sh-eyebrow {
+	font-size:11px;
+	font-weight:600;
+	letter-spacing:1.3px;
+	margin:0 0 8px
+}
+.furnic-sh-header p {
+	color:var(--sh-muted);
+	margin:8px 0
+}
+.furnic-sh-version {
+	display:inline-block;
+	border:1px solid var(--sh-line);
+	border-radius:6px;
+	padding:5px 9px;
+	font-size:11px;
+	background:#fff;
+	white-space:nowrap
+}
+.furnic-sh-layout {
+	display:grid;
+	grid-template-columns:230px minmax(0,1fr);
+	gap:24px;
+	align-items:start
+}
+.furnic-sh-sidebar {
+	position:sticky;
+	top:50px
+}
+.furnic-sh-sidebar nav {
+	background:#fff;
+	border:1px solid var(--sh-line);
+	border-radius:10px;
+	overflow:hidden
+}
+.furnic-sh-sidebar a {
+	display:flex;
+	align-items:flex-start;
+	gap:10px;
+	min-height:78px;
+	padding:16px 14px;
+	border-bottom:1px solid var(--sh-line);
+	text-decoration:none;
+	color:var(--sh-muted);
+	border-left:3px solid transparent;
+	box-shadow:none
+}
+.furnic-sh-sidebar a:last-child {
+	border-bottom:0
+}
+.furnic-sh-sidebar a[aria-current=page] {
+	background:#edf3ff;
+	border-left-color:var(--sh-blue);
+	color:var(--sh-blue)
+}
+.furnic-sh-sidebar a:hover {
+	background:var(--sh-soft);
+	color:var(--sh-blue)
+}
+.furnic-sh-sidebar a strong {
+	display:block;
+	font-size:13px;
+	font-weight:600
+}
+.furnic-sh-sidebar a small {
+	display:block;
+	margin-top:4px;
+	font-size:11px;
+	line-height:1.5;
+	color:var(--sh-muted)
+}
+.furnic-sh-sidebar .dashicons {
+	font-size:18px;
+	width:18px;
+	height:18px;
+	flex-shrink:0;
+	margin-top:2px
+}
+.furnic-sh-sidebar>p {
+	font-size:11px;
+	color:var(--sh-muted);
+	padding:0 10px
+}
+.furnic-sh-main {
+	min-width:0;
+	background:#fff;
+	border:1px solid var(--sh-line);
+	border-radius:12px;
+	overflow:visible
+}
+.furnic-sh-section-header {
+	padding:22px 24px;
+	border-bottom:1px solid var(--sh-line)
+}
+.furnic-sh-section-header h2 {
+	font-size:20px;
+	line-height:1.35;
+	margin:0;
+	color:var(--sh-text)
+}
+.furnic-sh-section-header p {
+	font-size:12px;
+	color:var(--sh-muted);
+	margin:6px 0 0
+}
+.furnic-sh-content {
+	padding:24px;
+	min-width:0
+}
+.furnic-sh-content>.wrap {
+	margin:0;
+	padding:0;
+	max-width:none
+}
+.furnic-sh-content>.wrap>h1 {
+	display:none
+}
+.furnic-sh-content h2 {
+	font-size:18px;
+	line-height:1.4;
+	color:var(--sh-text);
+	margin:26px 0 14px
+}
+.furnic-sh-content h3 {
+	font-size:14px;
+	line-height:1.4;
+	color:var(--sh-text)
+}
+.furnic-sh-content p {
+	font-size:13px;
+	line-height:1.65;
+	overflow-wrap:anywhere
+}
+.furnic-sh-content code,.furnic-sh-content pre {
+	white-space:pre-wrap;
+	overflow-wrap:anywhere;
+	max-width:100%
+}
+.furnic-sh-content form {
+	margin:20px 0
+}
+.furnic-sh-content form+form {
+	border-top:1px solid var(--sh-line);
+	padding-top:18px
+}
+.furnic-sh-content label {
+	line-height:1.65
+}
+.furnic-sh .button {
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	gap:7px;
+	min-height:44px;
+	height:auto;
+	padding:9px 15px;
+	font-size:13px;
+	line-height:1.5;
+	border:1px solid var(--sh-line);
+	background:#fff;
+	color:var(--sh-text);
+	border-radius:7px;
+	white-space:normal;
+	text-align:center;
+	box-shadow:none;
+	cursor:pointer;
+	text-decoration:none
+}
+.furnic-sh .button.button-primary {
+	background:var(--sh-blue)!important;
+	border-color:var(--sh-blue)!important;
+	color:#fff!important;
+	font-weight:600;
+	text-shadow:none!important
+}
+.furnic-sh .button.button-primary:hover {
+	background:#1949b2!important
+}
+.furnic-sh .button:disabled {
+	opacity:.6;
+	cursor:not-allowed
+}
+.furnic-sh-content input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]),
+	.furnic-sh-content select,.furnic-sh-content textarea {
+	max-width:100%;
+	min-height:44px;
+	padding:10px 12px;
+	border:1px solid var(--sh-line);
+	border-radius:7px;
+	background:#fff;
+	color:var(--sh-text);
+	box-shadow:none;
+	font-size:14px;
+	line-height:1.5
+}
+.furnic-sh-content input.regular-text {
+	width:100%;
+	max-width:440px
+}
+.furnic-sh-content textarea {
+	width:100%;
+	font-family:inherit;
+	resize:vertical
+}
+.furnic-sh-content select {
+	padding-right:30px
+}
+.furnic-sh-content input[type=checkbox],.furnic-sh-content input[type=radio] {
+	accent-color:var(--sh-blue)
+}
+.furnic-sh-content .form-table {
+	width:100%;
+	table-layout:fixed;
+	margin:18px 0
+}
+.furnic-sh-content .form-table th {
+	width:27%;
+	padding:18px 16px 18px 0;
+	color:var(--sh-text);
+	text-align:left;
+	font-size:13px;
+	vertical-align:top
+}
+.furnic-sh-content .form-table td {
+	padding:18px 0;
+	vertical-align:top
+}
+.furnic-sh-content .form-table tr {
+	border-bottom:1px solid var(--sh-line)
+}
+.furnic-sh-content .widefat {
+	width:100%;
+	border:1px solid var(--sh-line);
+	border-radius:7px;
+	table-layout:fixed;
+	border-collapse:collapse;
+	margin:16px 0
+}
+.furnic-sh-content .widefat th {
+	background:var(--sh-soft);
+	font-weight:600;
+	color:var(--sh-muted);
+	text-align:left
+}
+.furnic-sh-content .widefat th,.furnic-sh-content .widefat td {
+	padding:12px 10px;
+	border-bottom:1px solid var(--sh-line);
+	vertical-align:top;
+	overflow-wrap:anywhere;
+	font-size:12px
+}
+.furnic-sh-content .card {
+	border:1px solid var(--sh-line);
+	border-radius:8px;
+	padding:14px;
+	box-shadow:none
+}
+.furnic-sh-content details {
+	border-color:var(--sh-line)
+}
+.furnic-sh-content details>summary {
+	cursor:pointer;
+	min-height:36px;
+	line-height:1.5;
+	overflow-wrap:anywhere
+}
+.furnic-sh-content .notice {
+	margin:16px 0;
+	padding:8px 14px;
+	border-radius:7px;
+	box-shadow:none
+}
+.furnic-sh-note {
+	padding:16px 18px;
+	background:#edf3ff;
+	color:#214b9a;
+	border-radius:9px;
+	margin:0 0 20px
+}
+.furnic-sh-note p {
+	margin:6px 0 0
+}
+.furnic-sh-note-neutral {
+	background:var(--sh-soft);
+	color:var(--sh-muted);
+	margin:20px 0 0;
+	border:1px solid var(--sh-line)
+}
+.furnic-sh-cards {
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:16px
+}
+.furnic-sh-card {
+	min-width:0;
+	border:1px solid var(--sh-line);
+	border-radius:10px;
+	padding:20px;
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start
+}
+.furnic-sh-card-title {
+	display:flex;
+	align-items:center;
+	gap:9px;
+	margin-bottom:14px
+}
+.furnic-sh-card-title h3 {
+	margin:0;
+	font-size:15px
+}
+.furnic-sh-card-title .dashicons {
+	width:20px;
+	height:20px;
+	font-size:20px;
+	color:var(--sh-blue)
+}
+.furnic-sh-state {
+	display:inline-block;
+	padding:5px 9px;
+	border-radius:6px;
+	background:var(--sh-soft);
+	font-size:11px;
+	color:var(--sh-muted);
+	overflow-wrap:anywhere
+}
+.furnic-sh-card p {
+	color:var(--sh-muted);
+	font-size:12px;
+	margin:14px 0 18px
+}
+.furnic-sh-card .button {
+	margin-top:auto
+}
+.furnic-sh :is(a,button,input,select,textarea,summary):focus-visible {
+	outline:3px solid var(--sh-blue);
+	outline-offset:3px
+}
+.furnic-sh-table-scroll {
+	overflow-x:auto;
+	max-width:100%;
+	margin:16px 0
+}
+.furnic-sh-table-scroll>.widefat {
+	min-width:800px
+}
+.furnic-sh-content .widefat input {
+	width:80px;
+	min-width:70px
+}
+.furnic-sh-content .widefat {
+	table-layout:auto
+}
+.furnic-sh-content .large-text {
+	width:100%
+}
+@media(max-width:1100px) {
+	.furnic-sh-layout {
+		grid-template-columns:minmax(0,1fr)
+	}
+	.furnic-sh-sidebar {
+		position:static
+	}
+}
+@media(max-width:600px) {
+	.furnic-sh {
+		padding:12px 6px 28px 0
+	}
+	.furnic-sh-header h1 {
+		font-size:25px
+	}
+	.furnic-sh-header {
+		gap:10px
+	}
+	.furnic-sh-header>div {
+		min-width:0
+	}
+	.furnic-sh-content,.furnic-sh-section-header {
+		padding:16px
+	}
+	.furnic-sh .form-table,.furnic-sh .form-table tbody,.furnic-sh .form-table tr,.furnic-sh .form-table th,
+		.furnic-sh .form-table td {
+		display:block;
+		width:100%
+	}
+	.furnic-sh .form-table th {
+		padding:16px 0 6px
+	}
+	.furnic-sh .form-table td {
+		padding:6px 0 16px
+	}
+	.furnic-sh-content input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]),
+		.furnic-sh-content select,.furnic-sh-content textarea {
+		font-size:16px
+	}
+	.furnic-sh-content .submit .button {
+		width:100%
+	}
+}
